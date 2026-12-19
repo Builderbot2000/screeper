@@ -4,8 +4,14 @@
   "private": true,
   "description": "Screeps: World colony bot (Builderbot, shard3)",
   "scripts": {
-    "check": "node --check src/main.js && node scripts/deploy.js --dry-run",
-    "deploy": "node scripts/deploy.js"
+    "check": "node --check src/main.js && node test/smoke.js && node scripts/deploy.js --dry-run",
+    "deploy": "node scripts/deploy.js",
+    "test": "node test/smoke.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "lodash": "^3.10.1"
+  }
 }

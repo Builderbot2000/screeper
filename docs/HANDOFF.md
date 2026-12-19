@@ -26,6 +26,7 @@
 3. After uploading, watch the first creeps spawn, check the Console for errors, and confirm extensions get placed at RCL2.
 
 ## Later ideas
-- Static miners plus containers at sources (RCL2–3), haulers, and roads.
+- ~~Static miners plus containers at sources, haulers, and roads~~: done, kicks in at RCL2.
+- Controller container or link so upgraders stop drawing from source containers.
 - Storage at RCL4; links.
 - Remote mining W26S29 / W28S29; claim a second room when GCL allows.
