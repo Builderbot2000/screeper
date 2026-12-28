@@ -13,10 +13,11 @@ Colony bot for [Screeps: World](https://screeps.com), player **Builderbot**, roo
 ## Layout
 
 - `src/main.js` is the bot. Every `.js` file in `src/` is uploaded as a module with the same name, so `require('role.harvester')` works if you split it up later.
-- `test/smoke.js` runs the loop against a small mock of the game API (`npm test`). It catches crashes and bad spawn or planning decisions, not gameplay balance.
-- `scripts/deploy.js` uploads `src/` to the Screeps API (no dependencies, Node 18+).
-- `.github/workflows/deploy.yml` syntax-checks every push and PR, and deploys on every push to `main`.
-- `docs/HANDOFF.md` has the colony notes and the plan.
+- `test/smoke.js` runs the loop against a small mock of the game API (`npm test`, after `npm ci`). It catches crashes and bad spawn or planning decisions, not gameplay balance.
+- `scripts/deploy.js` uploads `src/` to the Screeps API (Node 18+).
+- `.github/workflows/deploy.yml` runs `npm run check` on every pull request and push to `main`, and deploys on every push to `main`.
+- `docs/HANDOFF.md` has the colony notes, current status and next ideas.
+- `AGENTS.md` has the instructions for coding agents. `CLAUDE.md` only imports it.
 
 ## Deploying
 
@@ -31,8 +32,11 @@ Without the secret, the deploy step only prints a warning and skips.
 **From your own machine:**
 
 ```sh
+npm ci
 SCREEPS_TOKEN=... npm run deploy
 ```
+
+This runs `npm run check` first and uploads nothing if it fails.
 
 Set `SCREEPS_BRANCH` to upload to a code branch other than `default`.
 

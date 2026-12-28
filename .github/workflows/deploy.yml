@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm ci
       - name: Upload code
         env:
           SCREEPS_TOKEN: ${{ secrets.SCREEPS_TOKEN }}
