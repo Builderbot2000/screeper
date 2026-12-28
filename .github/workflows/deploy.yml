@@ -1,0 +1,38 @@
+name: Deploy to Screeps
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: for f in src/*.js scripts/*.js test/*.js; do node --check "$f"; done
+      - run: npm run check
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload code
+        env:
+          SCREEPS_TOKEN: ${{ secrets.SCREEPS_TOKEN }}
+        run: |
+          if [ -z "$SCREEPS_TOKEN" ]; then
+            echo "::warning::SCREEPS_TOKEN secret is not set, skipping deploy"
+            exit 0
+          fi
+          npm run deploy
