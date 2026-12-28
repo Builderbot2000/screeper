@@ -2,6 +2,8 @@
 
 Audited 2026-12-28 at commit `3f1602a` (the head of PR 1). `main` holds only an empty README, so there was nothing to audit there.
 
+**Status:** phases 1 and 2 carried out on 2026-12-28, except the GitHub rule on `main`, which the owner has to turn on. Phases 3 and 4 are not started. The findings below describe the project before those changes.
+
 ## Verdict
 
 Screeper is lightly tied to Claude. The bot, tests, deploy script and CI are plain Node and work with any agent, and there are no agent-specific skills, hooks, MCP servers or model calls to convert. The tie is in knowledge: the repo's handoff notes send the reader to the Claude desktop browser and wrongly say the bot was never uploaded, while the true state exists only in Claude chat. The biggest risk is that an agent with the deploy token can push untested code to the live colony with one command.
